@@ -36,3 +36,11 @@
 در روش مستقیم، مبلغ کل سفارش در اطلاعات سفارش به‌عنوان مبلغ پرداختی ثبت می‌شود. در روش چهارماهه، ۲۵٪ مبلغ نهایی به‌عنوان پیش‌پرداخت و ۷۵٪ باقی‌مانده در سه قسط ماهانه ثبت می‌شود. این نسخه به درگاه بانکی واقعی متصل نیست و تراکنش بانکی انجام نمی‌دهد؛ اطلاعات سفارش در مرورگر ذخیره می‌شود.
 # web-shop-project
 IUST Programming Workshop — Web Project (HTML/CSS + JavaScript)
+
+## اطلاعات پروژه
+
+- نام فروشگاه: MORI
+- نام دانشجو: علیرضا ملکی
+- شماره دانشجویی: 405400020
+- لینک مخزن GitHub: https://github.com/computer-workshop/web-shop-alirezashunam-mk
+- لینک نسخه آنلاین: https://computer-workshop.github.io/web-shop-alirezashunam-mk/
