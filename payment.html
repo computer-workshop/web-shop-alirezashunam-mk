@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تکمیل سفارش | MORI</title><link rel="stylesheet" href="css/style.css">
+<script defer src="js/storage.js"></script><script defer src="js/payment.js"></script>
+</head>
+<body>
+<div class="topbar"><div class="container"><span>تکمیل اطلاعات سفارش</span><span>پشتیبانی ۹ تا ۱۸</span></div></div>
+<header class="site-header"><div class="container nav">
+<a class="brand" href="index.html"><img class="brand-symbol" src="images/logo.svg" alt="">MORI</a>
+<button id="menu-toggle" class="menu-toggle" type="button" aria-label="باز کردن منو" aria-controls="main-nav" aria-expanded="false">☰</button>
+<nav class="nav-links" id="main-nav"><a href="index.html">خانه</a><a href="products.html">محصولات</a><a href="orders.html">سفارش‌های من</a><a href="about.html">درباره ما</a></nav>
+<div class="nav-actions"><a class="icon-btn" href="cart.html" aria-label="سبد خرید"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 11.2a2 2 0 0 0 2 1.6h8.9a2 2 0 0 0 1.9-1.4L22 8H6"></path><circle cx="10" cy="20" r="1.3"></circle><circle cx="18" cy="20" r="1.3"></circle></svg><span id="cart-count" class="cart-count" data-cart-count>0</span></a></div>
+</div></header>
+<main class="container">
+<div class="page-title"><span class="eyebrow">Checkout</span><h1>اطلاعات ارسال و پرداخت</h1><p>اطلاعات گیرنده و روش پرداخت را وارد کن تا سفارش ثبت شود.</p></div>
+<div class="cart-layout">
+<form class="content-panel" id="payment-form">
+<div class="form-grid">
+<div class="field"><label for="first-name">نام</label><input id="first-name" name="firstName" autocomplete="given-name" minlength="2" required placeholder="نام"></div>
+<div class="field"><label for="last-name">نام خانوادگی</label><input id="last-name" name="lastName" autocomplete="family-name" minlength="2" required placeholder="نام خانوادگی"></div>
+<div class="field"><label for="phone">شماره تماس</label><input id="phone" name="phone" type="tel" inputmode="tel" pattern="[0-9۰-۹+ -]{10,15}" placeholder="09xxxxxxxxx" required></div>
+<div class="field"><label for="province">استان</label><select id="province" name="province" required><option value="" selected disabled>استان را انتخاب کنید</option><option>آذربایجان شرقی</option><option>آذربایجان غربی</option><option>اردبیل</option><option>اصفهان</option><option>البرز</option><option>ایلام</option><option>بوشهر</option><option>تهران</option><option>چهارمحال و بختیاری</option><option>خراسان جنوبی</option><option>خراسان رضوی</option><option>خراسان شمالی</option><option>خوزستان</option><option>زنجان</option><option>سمنان</option><option>سیستان و بلوچستان</option><option>فارس</option><option>قزوین</option><option>قم</option><option>کردستان</option><option>کرمان</option><option>کرمانشاه</option><option>کهگیلویه و بویراحمد</option><option>گلستان</option><option>گیلان</option><option>لرستان</option><option>مازندران</option><option>مرکزی</option><option>هرمزگان</option><option>همدان</option><option>یزد</option></select></div>
+<div class="field full"><label for="address">نشانی کامل</label><textarea id="address" name="address" minlength="10" placeholder="استان، شهر، خیابان، پلاک و واحد" rows="3" required></textarea></div>
+<div class="field"><label for="postal">کد پستی</label><input id="postal" name="postal" type="text" inputmode="numeric" minlength="10" maxlength="10" pattern="[0-9۰-۹]{10}" placeholder="۱۰ رقم" required></div>
+<fieldset class="field full shipping-options"><legend>روش ارسال</legend><label><input type="radio" name="shipping" value="post" checked> پست پیشتاز · ۷۰,۰۰۰ تومان</label><label><input type="radio" name="shipping" value="courier"> پیک · ۱۲۰,۰۰۰ تومان</label></fieldset>
+<div class="field full"><label for="payment-method">روش پرداخت</label><select id="payment-method" name="payment" required><option value="direct">پرداخت مستقیم و کامل</option><option value="installment">پرداخت اقساطی چهارماهه</option></select></div>
+</div>
+<div class="notice" id="payment-explanation">در پرداخت مستقیم، مبلغ نهایی سفارش به‌صورت کامل پرداخت می‌شود.</div>
+<button class="btn" type="submit">ثبت نهایی سفارش ←</button>
+</form>
+<aside class="content-panel"><h3>خلاصه پرداخت</h3>
+<div class="summary-line"><span>جمع محصولات</span><strong id="payment-subtotal"></strong></div>
+<div class="summary-line"><span>هزینه ارسال</span><strong id="shipping-cost"></strong></div>
+<div class="summary-line"><span>مبلغ کل سفارش</span><strong id="payment-total"></strong></div>
+<div class="summary-line summary-total"><span id="due-label">مبلغ قابل پرداخت</span><strong id="amount-due"></strong></div>
+<div class="summary-line" id="remaining-row" hidden><span>مانده اقساط</span><strong id="remaining-amount"></strong></div>
+<p class="muted-note">در روش چهارماهه، یک‌چهارم مبلغ کل در زمان ثبت سفارش و سه‌چهارم باقی‌مانده در سه قسط ماهانه برابر محاسبه می‌شود.</p>
+</aside>
+</div></main>
+<footer class="site-footer"><div class="container"><div class="footer-grid">
+<div><a class="brand footer-brand" href="index.html"><img class="brand-symbol" src="images/logo.svg" alt="">MORI</a><p>انتخاب‌هایی ساده برای روزمرگی‌های زیباتر.</p></div>
+<div><h4>دسترسی سریع</h4><p><a href="products.html">فروشگاه</a></p><p><a href="cart.html">سبد خرید</a></p><p><a href="orders.html">سفارش‌های من</a></p><p><a href="about.html">درباره ما</a></p></div>
+<div><h4>راهنمای خرید</h4><p><a href="index.html#order-guide">نحوه ثبت سفارش</a></p><p><a href="index.html#order-guide">روش‌های ارسال</a></p><p><a href="index.html#order-guide">قوانین بازگشت کالا</a></p></div>
+<div>
+      <h4>با MORI در ارتباط باش</h4>
+      <div class="footer-support">
+       <a class="support-link" href="mailto:Mori_shop@gmail.com" aria-label="mail پشتیبانی"><span class="footer-contact-icon mail"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2"></rect><path d="m4.5 7 7.5 5.5L19.5 7"></path></svg></span><span class="footer-contact-value">Mori_shop@gmail.com</span></a>
+       <a class="support-link" href="tel:09106836917" aria-label="phone پشتیبانی"><span class="footer-contact-icon phone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h2.5l2 4.5-2 1.8a14 14 0 0 0 4.7 4.7l1.8-2 4.5 2V17a2 2 0 0 1-2.2 2A15.5 15.5 0 0 1 5 5.7 2 2 0 0 1 7 3.5z"></path></svg></span><span class="footer-contact-value">09106836917</span></a>
+       <a class="support-link" href="https://t.me/Mori_shop_support" aria-label="telegram پشتیبانی"><span class="footer-contact-icon telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 3-7.5 18-3.5-7-7-3.5zM10 14 21 3"></path></svg></span><span class="footer-contact-value">Mori_shop_support</span></a>
+      </div></div>
+</div><div class="footer-bottom"><span>© 2026 MORI. تمام حقوق محفوظ است.</span><span class="designer-credit">طراح: علیرضا ملکی 405400020</span></div></div></footer>
+</body></html>
