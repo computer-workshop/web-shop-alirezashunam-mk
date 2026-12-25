@@ -1,6 +1,6 @@
 const STORE_KEYS = {
-    cart: 'cart',
-    orders: 'orders'
+    cart: 'mori_store_v1_cart',
+    orders: 'mori_store_v1_orders'
 };
 
 const CURRENT_PRICES = {
@@ -25,17 +25,10 @@ const CURRENT_PRICES = {
 function readStore(key, fallback = []) {
     try {
         const currentValue = localStorage.getItem(key);
-        if (currentValue !== null) return JSON.parse(currentValue) || fallback;
 
-        // Migrate data created by the previous MORI storage-key names.
-        const legacyKey = key === STORE_KEYS.cart ? 'mori_cart'
-            : key === STORE_KEYS.orders ? 'mori_orders' : null;
-        const legacyValue = legacyKey ? localStorage.getItem(legacyKey) : null;
-        if (legacyValue === null) return fallback;
+        if (currentValue === null) return fallback;
 
-        const parsedValue = JSON.parse(legacyValue) || fallback;
-        localStorage.setItem(key, JSON.stringify(parsedValue));
-        return parsedValue;
+        return JSON.parse(currentValue) || fallback;
     } catch {
         return fallback;
     }
